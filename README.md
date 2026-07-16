@@ -1,3 +1,17 @@
+<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=waving&height=260&color=0:4F46E5,50:06B6D4,100:22C55E&text=Nimbus%20FAQ%20Assistant&fontSize=42&fontColor=ffffff&animation=fadeIn&fontAlignY=38"/>
+
+# ☁️ Nimbus FAQ Assistant
+
+### 🤖 AI-Powered FAQ Chatbot using NLP • FastAPI • Next.js • NLTK • TF-IDF
+
+<p>
+An intelligent FAQ assistant that understands natural language,
+matches user questions using TF-IDF cosine similarity,
+and delivers accurate answers with confidence scoring.
+</p>
+</div>
 # Nimbus FAQ Assistant
 
 A full-stack AI FAQ chatbot: ask a question in plain English, and it's matched
@@ -9,7 +23,42 @@ brief: collect FAQs → preprocess text → match by similarity → return the b
 answer → chat UI. This version wraps that core in a proper full-stack app
 (FastAPI backend, Next.js frontend) plus the features that make it feel like
 a real product rather than a script.
+## 🛠 Tech Stack
 
+<table>
+<tr>
+<td align="center">
+<img src="https://skillicons.dev/icons?i=python"/>
+<br>Python
+</td>
+
+<td align="center">
+<img src="https://skillicons.dev/icons?i=fastapi"/>
+<br>FastAPI
+</td>
+
+<td align="center">
+<img src="https://skillicons.dev/icons?i=nextjs"/>
+<br>Next.js
+</td>
+
+<td align="center">
+<img src="https://skillicons.dev/icons?i=ts"/>
+<br>TypeScript
+</td>
+
+<td align="center">
+<img src="https://skillicons.dev/icons?i=tailwind"/>
+<br>Tailwind
+</td>
+
+<td align="center">
+<img src="https://skillicons.dev/icons?i=git"/>
+<br>Git
+</td>
+
+</tr>
+</table>
 ## Features
 
 **Core NLP pipeline**
@@ -52,33 +101,30 @@ a real product rather than a script.
 ## Project structure
 
 ```
-ai-faq-assistant/
-├── backend/
-│   ├── app/
-│   │   ├── main.py           # FastAPI app, startup seeding + index build
-│   │   ├── database.py       # SQLAlchemy engine/session
-│   │   ├── models.py         # FAQ, ChatLog ORM models
-│   │   ├── schemas.py        # Pydantic request/response schemas
-│   │   ├── api/
-│   │   │   ├── faqs.py       # FAQ CRUD endpoints
-│   │   │   ├── chat.py       # /api/chat matching endpoint
-│   │   │   └── stats.py      # /api/stats analytics endpoint
-│   │   └── nlp/
-│   │       ├── preprocess.py # NLTK cleaning pipeline
-│   │       ├── matcher.py    # TF-IDF + cosine similarity engine
-│   │       └── seed_data.py  # Sample FAQ dataset (30 FAQs, 6 categories)
-│   ├── requirements.txt
-│   └── download_nltk_data.py
-└── frontend/
-    └── src/
-        ├── app/
-        │   ├── page.tsx          # Landing page
-        │   ├── chat/page.tsx     # Chat interface
-        │   ├── faqs/page.tsx     # FAQ library
-        │   ├── admin/page.tsx    # Admin CRUD panel
-        │   └── analytics/page.tsx
-        ├── components/           # Shared UI (sidebar shell, theme, sync-ring gauge)
-        └── lib/api.ts             # Typed API client
+
+---
+
+# Folder Structure
+
+Use a colorful tree.
+
+```md
+## 📁 Project Structure
+
+```text
+📦 ai-faq-assistant
+├── 📂 backend
+│   ├── 📂 app
+│   ├── 📂 api
+│   ├── 📂 nlp
+│   └── requirements.txt
+│
+├── 📂 frontend
+│   ├── 📂 app
+│   ├── 📂 components
+│   └── 📂 lib
+│
+└── README.md
 ```
 
 ## Running it locally
@@ -133,23 +179,20 @@ directly from the browser.
    with the score as a confidence percentage. Below that, Nimbus says it
    isn't confident and surfaces the closest candidates as related questions
    instead of guessing.
+<div align="center">
 
-This is intentionally pure lexical matching (no ML training step, nothing to
-download) — good for a fast, dependency-light, fully explainable baseline.
-It won't catch matches with zero shared vocabulary (e.g. "internet access"
-vs. "offline mode" — related concepts, no shared words). The natural next
-step, also the most common "let's make this smarter" upgrade, is swapping
-`TfidfVectorizer` + cosine similarity for sentence embeddings (e.g.
-`sentence-transformers`'s `all-MiniLM-L6-v2`) compared the same way — same
-matcher interface, just a different vectorizer.
+<img src="https://capsule-render.vercel.app/api?type=waving&height=180&section=footer&color=0:6C63FF,50:00C6FF,100:00E676"/>
 
-## Ideas for extending this further
+<h2>☁️ Nimbus FAQ Assistant</h2>
 
-These weren't built (kept the scope to a strong local MVP+), but the code is
-structured to make them straightforward additions:
+<p>
+Building intelligent FAQ experiences with
+<b>FastAPI</b>, <b>Next.js</b>, <b>NLTK</b>, and
+<b>Machine Learning</b>.
+</p>
 
-- Swap TF-IDF for sentence-transformer embeddings for semantic matching
-- User accounts / auth (JWT) if you need per-user chat history
-- CSV/Excel import-export for bulk FAQ management
-- Multi-language support
-- Deploy: frontend → Vercel, backend → Render/Fly.io, DB → managed Postgres
+<br>
+
+<img src="https://skillicons.dev/icons?i=python,fastapi,nextjs,typescript,tailwind,git"/>
+
+</div>
