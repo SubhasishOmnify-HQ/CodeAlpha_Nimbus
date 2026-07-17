@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+:root {
+  /* Surfaces */
+  --color-bg: #f6f8fb;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-border: #e4e7ec;
+  --color-border-soft: #edf0f5;
+
+  /* Text */
+  --color-ink: #101828;
+  --color-ink-muted: #667085;
+  --color-ink-faint: #98a2b3;
+
+  /* Brand */
+  --color-signal: #2f6fed;
+  --color-signal-soft: #eaf1fe;
+  --color-sync: #14b8a6;
+  --color-sync-soft: #e6faf6;
+  --color-warn: #f59e0b;
+  --color-warn-soft: #fef3e2;
+  --color-danger: #e4453a;
+  --color-danger-soft: #fdeceb;
+
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
+  --shadow-raised: 0 4px 12px rgba(16, 24, 40, 0.08), 0 2px 4px rgba(16, 24, 40, 0.04);
+}
+
+[data-theme="dark"] {
+  --color-bg: #0b0e14;
+  --color-surface: #12161f;
+  --color-surface-raised: #171c27;
+  --color-border: #232939;
+  --color-border-soft: #1b202c;
+
+  --color-ink: #edf0f5;
+  --color-ink-muted: #8d97ab;
+  --color-ink-faint: #5b6478;
+
+  --color-signal: #5b8ff9;
+  --color-signal-soft: #182338;
+  --color-sync: #2dd4bf;
+  --color-sync-soft: #10262a;
+  --color-warn: #fbbf24;
+  --color-warn-soft: #2c2312;
+  --color-danger: #f2685f;
+  --color-danger-soft: #2c1917;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.2);
+  --shadow-raised: 0 8px 24px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+@theme inline {
+  --color-bg: var(--color-bg);
+  --color-surface: var(--color-surface);
+  --color-surface-raised: var(--color-surface-raised);
+  --color-border: var(--color-border);
+  --color-border-soft: var(--color-border-soft);
+
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-ink-faint: var(--color-ink-faint);
+
+  --color-signal: var(--color-signal);
+  --color-signal-soft: var(--color-signal-soft);
+  --color-sync: var(--color-sync);
+  --color-sync-soft: var(--color-sync-soft);
+  --color-warn: var(--color-warn);
+  --color-warn-soft: var(--color-warn-soft);
+  --color-danger: var(--color-danger);
+  --color-danger-soft: var(--color-danger-soft);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+::selection {
+  background: var(--color-signal-soft);
+  color: var(--color-signal);
+}
+
+/* Thin, quiet scrollbars that fit the calm-dashboard feel */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 8px;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+.animate-pulse-dot {
+  animation: pulse-dot 1.4s ease-in-out infinite;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fade-up 0.28s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-dot, .animate-fade-up {
+    animation: none;
+  }
+}
